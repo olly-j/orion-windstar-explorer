@@ -1,7 +1,7 @@
 {
   "release": "5.6.7",
-  "built_at": "2026-11-20T09:26:27.762514+00:00",
-  "input_signature": "d779c230d7e7843a1096611966e985b7c2c6f7f51378f2de60c0ffbe4396b213",
+  "built_at": "2026-11-20T11:23:27.772000+00:00",
+  "input_signature": "2380e8b00151788dedc8aeabda1f462f2a3520a6b0f1741e7fed5d1d8844965b",
   "transformer_hashes": {
     "site_build.py": "939b0f086b59cf75e683c07a6562f7fbd583ecc0f073356dfd882e8fbdb78fd6",
     "collector_heartbeat.py": "20d1a4738c981865f60dea257f302ead0112981fc0c3f52365602bec7ebbbd9f",
@@ -21,20 +21,20 @@
     "publication_policy.py": "dd7eecb3c7a268b17f095723988f993ee707a1fc295169adcd732609603c6ad7",
     "delivery_readiness.py": "bf7d3f5e88b56b096b0e9608c83ac5e86a365702bcb349c5cba531d471069416"
   },
-  "data_file": "data/catalogue.502ec4ce54c8ee.json",
-  "feed_observed_at": "2026-11-20T08:21:28.176003+00:00",
-  "feed_last_confirmed_at": "2026-11-20T08:21:28.176003+00:00",
-  "feed_last_attempt_at": "2026-11-20T08:21:28.176003+00:00",
+  "data_file": "data/catalogue.d063382020dd5c.json",
+  "feed_observed_at": "2026-11-20T11:15:07.889236+00:00",
+  "feed_last_confirmed_at": "2026-11-20T11:15:07.889236+00:00",
+  "feed_last_attempt_at": "2026-11-20T11:15:07.889236+00:00",
   "feed_last_attempt_status": "success",
-  "seller_latest_observed_at": "2026-11-20T08:25:00.227009+00:00",
+  "seller_latest_observed_at": "2026-11-20T11:17:34.994956+00:00",
   "collector_last_success": "2026-11-09T17:58:27.617399+00:00",
   "collector_heartbeat_evidence": {
     "schema_version": 1,
     "policy": "completed_operation_bound_to_catalogue_v1",
     "state": "not_advanced",
     "reason": "receipt_binding_not_verified",
-    "source_catalogue_sha256": "402f899cd0f3d22e4279f69b78b4636375e9fa77554015c3960a6d3b1f7684a3",
-    "catalogue_generated_at": "2026-11-20T09:22:41.021364+00:00",
+    "source_catalogue_sha256": "a5e6ac512dee03b0389138a84acdeeb961b052f016d16911945300e7554fb102",
+    "catalogue_generated_at": "2026-11-20T11:19:33.693054+00:00",
     "embedded_last_success_at": "2026-11-09T17:58:27.617399+00:00",
     "effective_last_success_at": "2026-11-09T17:58:27.617399+00:00",
     "receipts": {
@@ -50,36 +50,36 @@
       }
     }
   },
-  "products": 1846,
-  "retired_products": 65,
+  "products": 1844,
+  "retired_products": 67,
   "sailing_access_coverage": {
     "products_with_links": 1782,
-    "current_products": 1846,
+    "current_products": 1844,
     "scope": "Exact publisher IDs and departure dates from observed public sitemap URLs, or retained/reviewed exact seller pages. Link discovery is not live-price or inventory verification."
   },
   "catalogue_coverage": {
     "schema_version": 1,
-    "source_products": 1608,
-    "supplier_source_products": 1608,
+    "source_products": 1606,
+    "supplier_source_products": 1606,
     "supplemental_advertisement_products": 238,
-    "published_current_products": 1846,
-    "retained_historical_products": 65,
+    "published_current_products": 1844,
+    "retained_historical_products": 67,
     "retained_total_products": 1911,
     "unaccounted_previous_products": 0,
-    "discovery_groups": 326,
+    "discovery_groups": 325,
     "by_ship": {
       "Star Breeze": 269,
       "Star Explorer": 170,
       "Star Legend": 208,
-      "Star Pride": 144,
+      "Star Pride": 143,
       "Star Seeker": 287,
       "Wind Spirit": 156,
-      "Wind Star": 403,
+      "Wind Star": 402,
       "Wind Surf": 209
     },
     "by_departure_year": {
       "2026": 76,
-      "2027": 879,
+      "2027": 877,
       "2028": 840,
       "2029": 51
     },
@@ -89,25 +89,25 @@
   "history_retention": {
     "policy": "all_recorded_observations",
     "point_limit": null,
-    "supplier_observations": 395107,
+    "supplier_observations": 413455,
     "retained_product_count": 1911,
     "historical_records_are_current_prices": false
   },
   "seller_history": {
     "ledger_observations": 201565,
     "supplemental_observations": 761,
-    "replay_observations": 125348,
+    "replay_observations": 128956,
     "validation_counts": {
-      "validated": 125106,
+      "validated": 128714,
       "withdrawn": 77636,
       "unverified": 124932
     },
-    "matched_observations": 256889,
-    "unmatched_observations": 70785,
-    "retained_observations": 327674,
+    "matched_observations": 257136,
+    "unmatched_observations": 74146,
+    "retained_observations": 331282,
     "point_limit": null,
     "scope": "Every retained seller observation; unmatched identities have a separate download.",
-    "unmatched_file": "data/seller-unmatched.02ea97ad22a9ba.json"
+    "unmatched_file": "data/seller-unmatched.8f09261b809716.json"
   },
   "seller_matched": 1310,
   "agent_price_policy": {
@@ -120,7 +120,7 @@
     "availability_verified": false,
     "costs_verified": false
   },
-  "raw_drops": 767,
+  "raw_drops": 918,
   "offers": 8,
   "archive": {
     "observations": 507,
@@ -163,22 +163,22 @@
     "cadence_minutes": 60,
     "configured_at": "2026-11-20T08:34:40.391626+00:00"
   },
-  "initial_data_bytes": 4366021,
+  "initial_data_bytes": 4415399,
   "shell_bytes": 34549,
   "files": {
     "help.html": "21c9b48ef71158457529089d28c72bacb6e89bc317f9c8483073994a43d9bdc3",
-    "index.html": "5c56c1f02a3afbf0352d51b33154b68ff048f33493ceb397625d04a220d10a07",
+    "index.html": "8d25fdb89ab8db74d99c27b631d460663dc592e1b8fc28586f42b77fd0d7d322",
     "GUIDE.md": "41d91f6732d1691f8af9a10a04e6afa6db289b59172fa9ebba911141351d97a4",
-    "data/star-seeker.7a3b56cebc69d0.json": "7a3b56cebc69d09056086e5049e18b85448ba4d6c657bedd757619659155fbd0",
-    "data/seller-unmatched.02ea97ad22a9ba.json": "02ea97ad22a9baa84b3c78ae8e9a70a4cb0a2cc1c0a45db2cb786334d60d01f4",
-    "data/star-explorer.438db992e38d50.json": "438db992e38d508740c38d233d56a677855d6a8f5590248bf0ee4c1477ce0033",
-    "data/star-pride.7ab141bb38e641.json": "7ab141bb38e6410b8115c780cf0d6bd5b6d0b20c2fb0586f0f26c712589b3d6e",
-    "data/star-legend.9c785e70f23b08.json": "9c785e70f23b08ba8b3a5444d9ce4a329d0043459e78d7ed77b9013c6ef43a44",
-    "data/catalogue.502ec4ce54c8ee.json": "502ec4ce54c8eea0680095f5c4e59a3c5b79390b842adadd85744563d71b210a",
-    "data/star-breeze.e69a52fa11166a.json": "e69a52fa11166a6fd95f6ea3d3c43c0266d93e3f4bf9acfd63ed5d7914f4f797",
-    "data/wind-surf.58c0461e22de54.json": "58c0461e22de54bd8d355cc94c779d8325210d4a78986d5f9cac4cbee363a471",
-    "data/wind-spirit.82839d63264e87.json": "82839d63264e87d019eeac1eda26f4fa7d6328da44efafbfdb4cd901ee9ac412",
-    "data/wind-star.2ce367ac077313.json": "2ce367ac077313246135d0a7fd0489b07334e6e139a3b9bc387982661722a220",
+    "data/star-explorer.bee461fca6bbb7.json": "bee461fca6bbb7c4c0b22a9a5b93182e4f24bb7fb75133250a265f09b1fffc04",
+    "data/star-legend.46c05eaa21dc69.json": "46c05eaa21dc69c1d9efbff236d49c24822b8a3ec38829a05d439bb5a1950720",
+    "data/wind-surf.215ee112e226d3.json": "215ee112e226d3cc90cf36c70133f280e17c649009a16aefa46ef829b0293fcd",
+    "data/seller-unmatched.8f09261b809716.json": "8f09261b809716eb5c2f444920d4bb741ebc33881a9ecf6a3b427af1f27f0b4d",
+    "data/wind-star.fda5047c024990.json": "fda5047c02499047f78cc1c5d65ab086d62fe1bff5c2608269304b683cd44a4a",
+    "data/wind-spirit.597e4e5280f056.json": "597e4e5280f056de19d50bd3a2d4032e33ea3c3e3e08fb40891c161d81d519d9",
+    "data/catalogue.d063382020dd5c.json": "d063382020dd5c5d3f0dc9f6a8d837ee848860b8bdbb558fdacab9b126a0e9e6",
+    "data/star-pride.2d2294f83d98dc.json": "2d2294f83d98dc79f2967c6d09d21c836eeb510c8ac5e8a16a71fe17e47b8378",
+    "data/star-seeker.474b6cacb525c1.json": "474b6cacb525c1ec598403f34b58c40399318f586b8dec7789d159077063a474",
+    "data/star-breeze.88cfb8d84df35e.json": "88cfb8d84df35e15b06302e5ab3949850e159e0aa20411885ceeed79ac5fd592",
     "assets/orion-logo.svg": "2be1f9dc73e887bd3a97e7862da213b3c949ec999263917189744ab26528c925",
     "assets/craft-tokens.css": "7dc6677ff8e63a538438ed8e4c60e76afa47eb5bf3de9cd553cf2d0d249371fa",
     "assets/questions.js": "77f7ed16f549028f26848abc809f2c23413a83cc929dabdf804b75437f80ac47",
