@@ -20,7 +20,7 @@ Save your favourites and compare up to three voyages. Compare cabins and sellers
 
 ### Check the dates
 
-Price updates explains the date of the main fare feed, seller checks and this website edition. Automatic publication remains off. Earlier prices are supporting context and stay separate from recent supplier observations.
+Price updates explains the date of the main fare feed, seller checks and this website edition. It also shows whether automatic publishing is configured and whether scheduled runs have been verified. Earlier prices are supporting context and stay separate from recent supplier observations.
 
 ## Read the figure and its basis
 
@@ -236,15 +236,15 @@ The main Windstar price feed has a minimum interval between checks. The next per
 
 ### Seller-price checks
 
-Each agency record has its own observation date. Reviewing a saved source capture preserves its original capture time. Only source-checked agent observations no older than 24 hours contribute to current guides. Older evidence remains in dated history and audit tables. Collection and manual publication are separate operations.
+Each agency record has its own observation date. Reviewing a saved source capture preserves its original capture time. Only source-checked agent observations no older than 24 hours contribute to current guides. Older evidence remains in dated history and audit tables. Collection and publication are separate operations.
 
 ### Publishing the website
 
-Automatic website publication is not enabled. The collected data must be built, checked and published manually. The website edition date can therefore be newer than the fare data, or older than unpublished collected data.
+Price updates reports the publication settings and evidence recorded in this edition. When automatic publishing is configured, the scheduled publisher publishes checked data after collection. The publishing Mac must be online and validation must pass. Configured status is separate from verified scheduled runs. If automatic publication is not enabled, publishing remains manual. The website edition date can be newer than the fare data, or older than unpublished collected data.
 
 ### What reloading does
 
-Reloading opens the newest edition already on GitHub Pages. It does not run collection, bypass a source interval or confirm cabin availability. Review the price and seller dates before asking for a current quote.
+Reloading opens the newest edition already on GitHub Pages. It does not automatically collect prices, publish data, bypass a source interval or confirm cabin availability. Review the price and seller dates before asking for a current quote.
 
 ### An open page can notice a newer edition
 
@@ -320,7 +320,7 @@ Once a target is active, ORION checks newly published values for the same voyage
 
 ### Where notices appear
 
-Checks work while this page is open. Notices appear in Tracked prices. Browser desktop notices require permission and browser support. Email and closed-page push are not connected; closing the page stops these checks. Publication of new website editions remains manual.
+Checks work while this page is open. Notices appear in Tracked prices. Browser desktop notices require permission and browser support. Email and closed-page push are not connected; closing the page stops these checks. Website publication runs separately. Price updates shows its configuration and verification status.
 
 ### Keep control
 
