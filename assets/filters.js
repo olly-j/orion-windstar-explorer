@@ -1,11 +1,12 @@
 /* ORION filters: one definition for URL state, draft previews and applied results. */
 (function(root){'use strict';
- const scalarDefaults={q:'',from:'',to:'',minDays:'',maxDays:'',minBudget:'',budget:'',kind:'',cabin:'',view:'all',evidence:'all',sort:'date',group:'departures',page:1};
+ const scalarDefaults={q:'',from:'',to:'',forest:'',minDays:'',maxDays:'',minBudget:'',budget:'',kind:'',cabin:'',view:'all',evidence:'all',sort:'date',group:'departures',page:1};
  const empty=()=>({...scalarDefaults,ships:[],regions:[]});
  const date=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')&&Number.isFinite(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
  const numbers=(v,max=10000000,whole=false)=>{if(v===null||v===undefined||String(v).trim()==='')return '';const s=String(v).trim();if(!/^(?:\d+)(?:\.\d{1,2})?$/.test(s))return '';const n=Number(s);return Number.isFinite(n)&&n>=0&&n<=max&&(!whole||(Number.isInteger(n)&&n>=1))?String(n):'';};
  const choices=v=>[...new Set((Array.isArray(v)?v:[v]).filter(x=>typeof x==='string').map(x=>x.trim()).filter(x=>x&&x.length<=120))].sort().slice(0,50);
  function normalise(raw={}){const s=empty();for(const k of Object.keys(scalarDefaults)){if(raw[k]!==undefined&&raw[k]!==null)s[k]=String(raw[k]).slice(0,800)}
+  s.forest=s.forest==='1'?'1':'';
   s.ships=choices(raw.ships||raw.ship||[]);s.regions=choices(raw.regions||raw.region||[]);
   for(const k of ['from','to'])if(!date(s[k]))s[k]='';
   s.minDays=numbers(s.minDays,365,true);s.maxDays=numbers(s.maxDays,365,true);s.minBudget=numbers(s.minBudget);s.budget=numbers(s.budget);
@@ -43,7 +44,27 @@
   const value=new Date(r.departure+'T12:00:00Z');value.setUTCDate(value.getUTCDate()+days);
   const result=value.toISOString().slice(0,10);return date(result)?result:null;
  }
+ // Forest School's published pupil breaks, checked 7 December 2026.
+ // Only actual published cruise end dates count as a strict holiday match.
+ const forestWindows=[
+  ['2026-12-19','2027-01-06'],
+  ['2027-02-13','2027-02-21'],
+  ['2027-03-26','2027-04-18'],
+  ['2027-05-29','2027-06-06'],
+  ['2027-07-07','2027-08-30'],
+  ['2027-10-16','2027-10-31'],
+  ['2027-12-18','2028-01-05'],
+  ['2028-02-12','2028-02-20'],
+  ['2028-04-01','2028-04-23'],
+  ['2028-05-27','2028-06-04']
+ ];
+ function withinForestHolidays(r){
+  if(!['published_seller_dates','published_supplier_dates'].includes(r.end_date_basis)||!date(r.end_date))return false;
+  const end=endDate(r);
+  return !!end&&forestWindows.some(([first,last])=>r.departure>=first&&end<=last);
+ }
  function withinDates(r,s){
+  if(s.forest==='1'&&!withinForestHolidays(r))return false;
   if(!s.from&&!s.to)return true;
   if(!date(r.departure)||s.from&&!date(s.from)||s.to&&!date(s.to))return false;
   if(s.from&&s.to&&s.from>s.to)return false;
@@ -57,5 +78,5 @@
   if(f){const pair=f.pair_amount;if(s.minBudget!==''&&pair<Math.round(Number(s.minBudget)*100))return false;if(s.budget!==''&&pair>Math.round(Number(s.budget)*100))return false;}
   return true;
  }
- root.ORIONFilters={empty,normalise,fromParams,toParams,rangeErrors,matches,fare,guide,pair,agentOffers,agentPair,validAgentOffer,MAX_AGENT_AGE_HOURS,choices,date,endDate,withinDates};
+ root.ORIONFilters={empty,normalise,fromParams,toParams,rangeErrors,matches,fare,guide,pair,agentOffers,agentPair,validAgentOffer,MAX_AGENT_AGE_HOURS,choices,date,endDate,withinDates,withinForestHolidays};
 })(globalThis);

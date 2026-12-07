@@ -8,3 +8,11 @@
 
 /* Full-voyage travel-window dates stay visible beside the departing date. */
 .trip-end-date{font-size:11px;line-height:1.5;color:var(--muted);margin-top:3px}#travelWindowHelp{margin-top:10px}#voyageDialog [data-end-date]{font-size:inherit}
+
+/* Holiday filter: one opt-in control in the main search, with context when selected. */
+.forest-filter-bar{display:flex;align-items:center;gap:.5rem .85rem;flex-wrap:wrap;margin:.65rem 0}
+.forest-filter-bar .button{flex-shrink:0;min-height:44px}
+.forest-filter-bar .button[aria-pressed=true]{border-color:currentColor;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.forest-filter-bar .filter-hint,.forest-filter-choice .filter-hint{margin:.2rem 0;color:inherit}
+.forest-filter-choice{margin-top:.85rem}
+.forest-filter-choice label{display:flex;align-items:center;gap:.45rem}
