@@ -133,8 +133,59 @@ async function readUnmatchedEnvelope(document){
  if(data.scope!==document.scope||data.observations!==document.observations)throw Error('Unmatched envelope metadata differs');
  return {data,text};
 }
-async function decodeUnmatchedEnvelope(document){return (await readUnmatchedEnvelope(document)).data;}
-async function unmatchedHistoryDownload(document){return (await readUnmatchedEnvelope(document)).text;}
+const partitionFormat='partitioned_unmatched_v2';
+async function readUnmatchedPartitions(index,load){
+ if(!object(index)||index.schema_version!==2||index.history_encoding!==partitionFormat||index.scope!==UNMATCHED_SCOPE||
+    Object.keys(index).sort().join()!=='history_encoding,observations,parts,schema_version,scope'||!Array.isArray(index.parts)||!index.parts.length||index.parts.length>64||
+    !Number.isSafeInteger(index.observations)||index.observations<0||index.observations>2000000||typeof load!=='function')throw Error('Invalid unmatched history partition index');
+ const names=new Set();let advertised=0,uncompressed=0,attributionCount=0;
+ for(const part of index.parts){
+  const match=typeof part?.file==='string'&&/^data\/seller-unmatched-part[.]([a-f0-9]{14})[.]json$/.exec(part.file);
+  if(!object(part)||Object.keys(part).sort().join()!=='bytes,file,observations,role,sha256,ship,uncompressed_bytes'||!match||
+     typeof part.sha256!=='string'||!/^[a-f0-9]{64}$/.test(part.sha256)||match[1]!==part.sha256.slice(0,14)||names.has(part.file)||
+     !Number.isSafeInteger(part.bytes)||part.bytes<1||part.bytes>8000000||!Number.isSafeInteger(part.uncompressed_bytes)||part.uncompressed_bytes<1||
+     !Number.isSafeInteger(part.observations)||part.observations<0||part.observations>2000000)throw Error('Invalid unmatched history partition');
+  names.add(part.file);advertised+=part.observations;uncompressed+=part.uncompressed_bytes;
+  if(part.role==='attribution'&&part.ship===null&&part.observations===0)attributionCount++;
+  else if(part.role!=='observations'||typeof part.ship!=='string'||!part.ship.trim()||part.ship.length>96||!part.observations)throw Error('Invalid unmatched history partition role');
+ }
+ if(advertised!==index.observations||attributionCount!==1||uncompressed>64*1024*1024)throw Error('Unmatched history partition totals differ');
+ const ships=Object.create(null),seriesIds=new Set(),pointIds=new Set();let metadata;
+ for(const part of index.parts){
+  const raw=await load(part.file,part.bytes);
+  if(!(raw instanceof Uint8Array)||raw.byteLength!==part.bytes)throw Error('Unmatched history part byte count differs');
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(sha!==part.sha256)throw Error('Unmatched history part checksum differs');
+  const partWire=parseShipJSON(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+  if(partWire.history_encoding!=='gzip_json_v1'||partWire.uncompressed_bytes!==part.uncompressed_bytes)throw Error('Unmatched history part declaration differs');
+  const {data}=await readUnmatchedEnvelope(partWire);
+  if(data.observations!==part.observations)throw Error('Unmatched history part count differs');
+  if(part.role==='attribution'){
+   if(Object.keys(data.ships).length)throw Error('Unmatched attribution part contains series');
+   metadata=data.seller_history_attribution;
+   continue;
+  }
+  if(Object.keys(data.ships).length!==1||!Object.hasOwn(data.ships,part.ship)||!Object.keys(data.ships[part.ship]).length||Object.keys(data.seller_history_attribution).length)
+   throw Error('Unmatched history part contains the wrong ship or attribution');
+  const target=ships[part.ship]??(ships[part.ship]=Object.create(null));
+  for(const [id,series] of Object.entries(data.ships[part.ship])){
+   if(seriesIds.has(id))throw Error('Duplicate unmatched history series');
+   seriesIds.add(id);
+   for(const point of series.points){if(!Array.isArray(point)||typeof point[2]!=='string'||pointIds.has(point[2]))throw Error('Duplicate or invalid unmatched history point');pointIds.add(point[2]);}
+   target[id]=series;
+  }
+ }
+ const data=checkUnmatchedLogical({schema_version:1,scope:UNMATCHED_SCOPE,observations:index.observations,ships,seller_history_attribution:metadata},true);
+ const text=JSON.stringify(data);
+ if(new Blob([text]).size>64*1024*1024)throw Error('The complete history download exceeds its safe byte limit');
+ return {data,text};
+}
+async function decodeUnmatchedEnvelope(document,load){
+ return (await (document?.history_encoding===partitionFormat?readUnmatchedPartitions(document,load):readUnmatchedEnvelope(document))).data;
+}
+async function unmatchedHistoryDownload(document,load){
+ return (await (document?.history_encoding===partitionFormat?readUnmatchedPartitions(document,load):readUnmatchedEnvelope(document))).text;
+}
 
 function sellerPointAttribution(product,pointId){
  const map=product?.seller_history_attribution,entry=object(map?.observations)?map.observations[pointId]:null;

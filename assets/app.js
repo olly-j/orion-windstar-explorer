@@ -385,12 +385,25 @@ function sellerHistoryHTML(r){
 }
 function renderSellerChart(){const canvas=$('historyChart');if(!canvas)return;window.Chart?.getChart(canvas)?.destroy();if(!window.Chart){canvas.hidden=true;return}const {selected,points}=sellerSelection(DETAIL);if(!points.length)return;const c=palette(),options=baseChart();options.scales.x={...options.scales.x,type:'linear',ticks:{...options.scales.x.ticks,callback:v=>shortDay(v)}};options.scales.y.title={display:true,text:'Seller advert, GBP per person',color:c.muted,font:{size:12}};options.plugins.tooltip.callbacks={title:a=>dateTime(a[0].raw.x),label:a=>money(a.raw.y,true)+' per person · '+selected.provider};detailChart=new Chart(canvas,{type:'scatter',data:{datasets:[{data:points.map(p=>({x:Date.parse(p[0]),y:p[1]})),backgroundColor:c.blue,pointRadius:4,pointHoverRadius:6,showLine:false}]},options})}
 
+async function fetchUnmatchedPart(path,limit){
+ if(!/^data\/seller-unmatched-part[.][a-f0-9]{14}[.]json$/.test(path)||!Number.isSafeInteger(limit)||limit<1||limit>8000000)
+  throw Error('Invalid seller history part');
+ const response=await fetch(path,{redirect:'error',credentials:'same-origin'});
+ if(!response.ok||!response.body)throw Error('Seller history part unavailable');
+ const raw=new Uint8Array(limit);let size=0;
+ const reader=response.body.getReader();
+ try{
+  while(true){const part=await reader.read();if(part.done)break;if(size+part.value.byteLength>limit)throw Error('Seller history part exceeds its declared size');raw.set(part.value,size);size+=part.value.byteLength;}
+ }catch(error){await reader.cancel().catch(()=>{});throw error;}finally{reader.releaseLock();}
+ if(size!==limit)throw Error('Seller history part is incomplete');
+ return raw;
+}
 async function downloadUnmatchedHistory(button){
  const file=DATA?.seller_history?.unmatched_file,status=$('unmatchedDownloadStatus');
  if(!C.dataPath(file))return;
  button.disabled=true;if(status)status.textContent='Preparing the complete seller history…';
  try{
-  const text=await C.unmatchedHistoryDownload(await fetchJSON(file)),blob=new Blob([text],{type:'application/json;charset=utf-8'}),link=document.createElement('a'),url=URL.createObjectURL(blob);
+  const text=await C.unmatchedHistoryDownload(await fetchJSON(file),fetchUnmatchedPart),blob=new Blob([text],{type:'application/json;charset=utf-8'}),link=document.createElement('a'),url=URL.createObjectURL(blob);
   link.href=url;link.download='ORION-unmatched-seller-history-'+DATA.release+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   if(status)status.textContent='Complete seller history downloaded.';toast('Complete seller history downloaded.');
  }catch(error){if(status)status.textContent='The complete history could not be prepared. '+error.message;toast('History download could not be prepared. Please try again.');}
